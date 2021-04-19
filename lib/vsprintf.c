@@ -2016,6 +2016,11 @@ char *pointer(const char *fmt, char *buf, char *end, void *ptr,
 		break;
 	case 'x':
 		return pointer_string(buf, end, ptr, spec);
+	case 'u':
+	case 'k':
+		if (fmt[1] == 's')
+			return string(buf, end, ptr, spec);
+		break;
 	}
 
 	if (IS_ENABLED(CONFIG_DEBUG_CONSOLE_UNHASHED_POINTERS))
