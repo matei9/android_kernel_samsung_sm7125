@@ -4257,7 +4257,7 @@ size_t __ksize(const void *object)
 {
 	struct page *page;
 
-	if (unlikely(object == ZERO_SIZE_PTR))
+	if (unlikely(ZERO_OR_NULL_PTR(object)))
 		return 0;
 
 	page = virt_to_head_page(object);
