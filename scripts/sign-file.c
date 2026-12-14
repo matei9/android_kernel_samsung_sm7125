@@ -143,11 +143,8 @@ static EVP_PKEY *read_private_key(const char *private_key_name)
 	EVP_PKEY *private_key;
 	BIO *b;
 
-#ifndef OPENSSL_NO_ENGINE
-	if (!strncmp(private_key_name, "pkcs11:", 7)) {
+	if (!strncmp(private_key_name, "pkcs11:", 7))
 		return read_private_key_pkcs11(private_key_name);
-	}
-#endif
 
 	b = BIO_new_file(private_key_name, "rb");
 	ERR(!b, "%s", private_key_name);
